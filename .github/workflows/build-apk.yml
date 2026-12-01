@@ -1,0 +1,112 @@
+name: Build and publish Svitlo APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK 34 components
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Calculate release version
+        shell: bash
+        run: |
+          VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          VERSION_NAME="2.0.${GITHUB_RUN_NUMBER}"
+          RELEASE_TAG="v${VERSION_NAME}"
+          CHANGELOG="$(git log -1 --pretty=%s)"
+          {
+            echo "VERSION_CODE=$VERSION_CODE"
+            echo "VERSION_NAME=$VERSION_NAME"
+            echo "RELEASE_TAG=$RELEASE_TAG"
+            echo "CHANGELOG=$CHANGELOG"
+          } >> "$GITHUB_ENV"
+
+      - name: Install app dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Sync Capacitor Android project
+        working-directory: app
+        run: npx cap sync android
+
+      - name: Generate temporary release signing key
+        shell: bash
+        run: |
+          SIGNING_PASSWORD="$(openssl rand -hex 32)"
+          echo "SIGNING_PASSWORD=$SIGNING_PASSWORD" >> "$GITHUB_ENV"
+          keytool -genkeypair \
+            -keystore "$RUNNER_TEMP/svitlo-release.keystore" \
+            -storepass "$SIGNING_PASSWORD" \
+            -keypass "$SIGNING_PASSWORD" \
+            -alias svitlo-release \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Svitlo Release, OU=Android, O=KUB-Corporation, C=UA" \
+            -noprompt
+
+      - name: Build signed release APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease \
+            -PVERSION_CODE="$VERSION_CODE" \
+            -PVERSION_NAME="$VERSION_NAME" \
+            -PreleaseStoreFile="$RUNNER_TEMP/svitlo-release.keystore" \
+            -PreleaseStorePassword="$SIGNING_PASSWORD" \
+            -PreleaseKeyAlias="svitlo-release" \
+            -PreleaseKeyPassword="$SIGNING_PASSWORD"
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: svitlo-${{ env.VERSION_NAME }}
+          path: app/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          APK="app/android/app/build/outputs/apk/release/app-release.apk"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$APK#svitlo.apk" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$APK#svitlo.apk" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Svitlo $VERSION_NAME" \
+              --notes "$CHANGELOG"
+          fi

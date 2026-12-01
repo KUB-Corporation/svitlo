@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#090d14" />
+    <title>Світло — графік відключень</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <script defer src="config.js"></script>
+    <script defer src="js/script.js"></script>
+    <script defer src="js/hero-card.js"></script>
+    <script defer src="js/schedule-view.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="logo">
+          <span class="bg-icon-bold"><span class="icon-bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78L13 3h1l-1 7h3.5c.4 0 .62.5.4.83L11 21z" /></svg></span></span>
+          <span class="logo-text">Світло</span>
+        </div>
+        <div class="top-actions">
+          <button
+            class="queue-pill"
+            id="queueButton"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="queueDialog"
+          >
+            <span class="queue-dot" aria-hidden="true"></span>
+            <span id="queueValue">—</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <button
+            class="icon-button"
+            id="refreshButton"
+            type="button"
+            aria-label="Оновити графік"
+            title="Оновити"
+          >
+            <span class="refresh-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+      <main class="main-container">
+        <section class="hero-card state-unknown" id="heroCard" aria-live="polite" hidden>
+          <div class="hero-orb" aria-hidden="true"></div>
+          <div class="hero-topline">
+            <span class="status-badge" id="statusBadge">
+              <i aria-hidden="true"></i>
+              <span id="statusText">—</span>
+            </span>
+            <span class="updated-label" id="updatedLabel">—</span>
+          </div>
+          <p class="hero-caption" id="heroCaption"></p>
+          <h1 class="next-event" id="nextEvent">—</h1>
+          <div
+            class="countdown"
+            id="countdown"
+            aria-label="Час до наступного вимкнення"
+          >
+            --:--:--
+          </div>
+          <div
+            class="progress-track"
+            id="progressTrack"
+            role="progressbar"
+            aria-label="Прогрес поточного періоду"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-legend" id="progressLegend">
+            <span id="periodStart">—</span>
+            <span id="periodEnd">—</span>
+          </div>
+        </section>
+        <div id="scheduleView" hidden>
+          <section class="day-panel" aria-label="Перегляд графіка">
+            <div class="day-switch" data-active-day="today" role="tablist" aria-label="День графіка">
+              <button class="day-tab" id="yesterdayTab" type="button" role="tab" aria-selected="false">
+                Вчора<span class="published-dot" id="yesterdayDot" hidden></span>
+              </button>
+              <button class="day-tab active" id="todayTab" type="button" role="tab" aria-selected="true">
+                Сьогодні<span class="published-dot" id="todayDot" hidden></span>
+              </button>
+              <button class="day-tab" id="tomorrowTab" type="button" role="tab" aria-selected="false">
+                Завтра<span class="published-dot" id="tomorrowDot" hidden></span>
+              </button>
+            </div>
+            <button class="icon-button share-button" id="shareButton" type="button" aria-label="Поділитися графіком" title="Поділитися">↗</button>
+            <div class="balance" id="balance">Зі світлом: — <span>•</span> Без світла: —</div>
+          </section>
+
+          <section class="schedule-empty" id="scheduleEmpty" aria-live="polite" hidden>
+            <svg
+              class="schedule-empty-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <h2 id="scheduleEmptyTitle">Графік на завтра ще не опубліковано</h2>
+            <p id="scheduleEmptySubtitle">
+              Обленерго зазвичай оновлює дані ввечері. Перевірте трохи пізніше.
+            </p>
+            <button type="button" data-action="refresh-schedule">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 7v5h-5"></path>
+                <path d="M19 12a7 7 0 1 1-2.05-4.95L20 12"></path>
+              </svg>
+              Оновити
+            </button>
+          </section>
+
+          <section class="timeline-card schedule-content" id="timelineCard" aria-live="polite">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">ДОБА</p>
+                <h2>Графік на <span id="scheduleDate">сьогодні</span></h2>
+              </div>
+              <span class="timeline-zone">00 — 24</span>
+            </div>
+            <div class="timeline-wrap">
+              <div class="timeline" id="timeline" aria-label="24-годинний графік"></div>
+              <p class="timeline-empty" id="timelineEmpty" hidden>Немає даних</p>
+              <div class="hour-labels" aria-hidden="true">
+                <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i class="legend-on"></i>Світло є</span>
+              <span><i class="legend-off"></i>Світла немає</span>
+              <span><i class="legend-unknown"></i>Немає даних</span>
+            </div>
+          </section>
+
+          <section class="intervals-section schedule-content" id="intervalsSection" aria-live="polite">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">РОЗКЛАД</p>
+                <h2>Інтервали</h2>
+              </div>
+              <span class="interval-count" id="intervalCount">0 інтервалів</span>
+            </div>
+            <div class="interval-list" id="intervalList"></div>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-copy">
+              <span class="settings-icon" aria-hidden="true">◉</span>
+              <span>
+                <strong>Сповіщення за 15 хв до вимкнення</strong>
+                <small>Нагадування про найближче заплановане вимкнення</small>
+              </span>
+            </div>
+            <label class="switch" aria-label="Сповіщення за 15 хв до вимкнення">
+              <input id="warn15MinToggle" type="checkbox">
+              <span class="switch-track"></span>
+            </label>
+          </section>
+
+          <p class="source-note" id="sourceNote">Дані графіка: Хмельницькобленерго</p>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </main>
+      <footer class="footer-container"></footer>
+    </div>
+    <dialog class="queue-dialog" id="queueDialog" aria-label="Оберіть чергу">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-heading">
+        <div>
+          <p class="eyebrow">ВАША ЧЕРГА</p>
+          <h2>Оберіть підчергу</h2>
+        </div>
+      </div>
+      <div class="queue-grid" id="queueGrid"></div>
+    </dialog>
+  </body>
+</html>

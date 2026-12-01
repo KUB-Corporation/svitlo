@@ -1,0 +1,16 @@
+node_modules/
+app/node_modules/
+scraper/node_modules/
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/local.properties
+app/android/**/build/
+app/android/app/src/main/assets/public/
+app/android/app/src/main/assets/capacitor.config.json
+app/android/app/src/main/assets/capacitor.plugins.json
+app/android/app/release.keystore
+*.jks
+*.keystore
+*.apk
+.env

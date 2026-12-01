@@ -1,0 +1,16 @@
+/*==================*/
+/*== BASE imports ==*/
+/*==================*/
+@import 'reset.css';
+@import 'fonts.css';
+@import 'base-style.css';
+@import 'variables.css';
+/*==================*/
+/*= HEADER imports =*/
+/*==================*/
+@import 'header/header.css';
+/*==================*/
+/*=  MAIN imports  =*/
+/*==================*/
+@import 'main/main.css';
+@import 'schedule/schedule.css';

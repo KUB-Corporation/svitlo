@@ -1,0 +1,18 @@
+{
+  "name": "svitlo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Offline-ready Svitlo Android app",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.4",
+    "@capacitor/core": "6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.4"
+  }
+}

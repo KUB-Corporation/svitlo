@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --bg: #090d14;
+  --text: #f4f7fb;
+  --bg-glow: rgba(27, 65, 101, .26);
+  --bolt: #10b981;
+  --bg-bolt: #49e2b0;
+  --line: rgba(255, 255, 255, 0.075);
+  --muted: #8792a4;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-normal: 280ms;
+  --dur-slow: 420ms;
+}

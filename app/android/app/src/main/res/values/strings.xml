@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Світло</string>
+    <string name="title_activity_main">Світло</string>
+    <string name="package_name">ua.khm.svitlo</string>
+    <string name="custom_url_scheme">ua.khm.svitlo</string>
+    <string name="widget_description">Поточний графік світла для вибраної черги</string>
+    <string name="widget_compact_description">Стан світла та час до наступної зміни</string>
+    <string name="widget_timeline_description">Стан черги та 24-годинний графік</string>
+    <string name="status_url">https://kub-corporation.github.io/svitlo/status.json</string>
+    <string name="widget_refresh">Оновити графік</string>
+</resources>

@@ -1,0 +1,80 @@
+html,
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body * {
+  -webkit-user-select: inherit;
+  user-select: inherit;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--bg);
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(ellipse at 82% -10%, var(--bg-glow), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.selectable {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img,
+svg,
+a,
+button {
+  -webkit-user-drag: none;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth);
+}
+button:active {
+  transform: scale(0.96);
+}
+.container {
+  width: min(100% - 32px, 560px);
+  margin: 0 auto;
+  padding: 16px 0 max(24px, env(safe-area-inset-bottom, 0px));
+}
+.main-container {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
