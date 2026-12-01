@@ -35,17 +35,15 @@ internal object SvitloTimelineRenderer {
         }
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-        paint.color = Color.parseColor("#151C28")
-        canvas.drawRoundRect(bounds, radius, radius, paint)
         canvas.save()
         canvas.clipPath(clip)
 
-        val trackPadding = 2f
+        val trackPadding = 0f
         val trackTop = trackPadding
         val trackBottom = height - trackPadding
         val trackHeight = trackBottom - trackTop
         val trackRadius = trackHeight / 2f
-        paint.color = Color.parseColor("#273242")
+        paint.color = Color.argb(64, 128, 139, 152)
         canvas.drawRoundRect(
             RectF(trackPadding, trackTop, width - trackPadding, trackBottom),
             trackRadius,

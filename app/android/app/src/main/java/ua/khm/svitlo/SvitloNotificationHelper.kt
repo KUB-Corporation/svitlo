@@ -65,6 +65,7 @@ internal object SvitloNotificationHelper {
             .setSilent(true)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
+            .setWhen(0L)
             .build()
         manager.notify(STATUS_NOTIFICATION_ID, notification)
     }
