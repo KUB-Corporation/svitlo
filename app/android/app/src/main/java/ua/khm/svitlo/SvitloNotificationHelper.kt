@@ -23,6 +23,12 @@ internal object SvitloNotificationHelper {
     private const val TOMORROW_NOTIFICATION_ID = 2105
     private const val TAG = "SvitloNotification"
 
+    private data class StatusWindow(
+        val intervalText: String,
+        val changeAtMillis: Long?,
+        val changeLabel: String
+    )
+
     fun showStatus(
         context: Context,
         queue: String?,
@@ -43,35 +49,16 @@ internal object SvitloNotificationHelper {
             context.packageName,
             R.layout.notification_svitlo_expanded
         )
-        val remaining = formatRemaining(model?.currentIntervalEndsAtMillis)
-        val period = model?.currentInterval?.let {
-            "${formatMinute(it.startMinute)}–${formatMinute(it.endMinute)}"
-        }
-        val expandedSubtitle = period?.let { "• Період $it" } ?: "• Немає даних на сьогодні"
-        bindStatus(
-            collapsed,
-            queue,
-            SvitloTimelineRenderer.render(context, model, widthDp = 320, heightDp = 14),
-            model?.currentIntervalEndsAtMillis,
-            remaining
-        )
-        bindStatus(
-            expanded,
-            queue,
-            SvitloTimelineRenderer.render(context, model, widthDp = 320, heightDp = 18),
-            model?.currentIntervalEndsAtMillis,
-            remaining,
-            expandedSubtitle
-        )
+        val window = selectStatusWindow(model)
+        val timeline = SvitloTimelineRenderer.render(context, model, widthDp = 320, heightDp = 8)
+        bindStatus(collapsed, queue, window, timeline)
+        bindStatus(expanded, queue, window, timeline)
 
         val notification = NotificationCompat.Builder(context, STATUS_CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_svitlo)
-            .setContentTitle("⚡ Світло • $queue")
-            .setContentText(expandedSubtitle)
             .setContentIntent(openApp(context, STATUS_NOTIFICATION_ID))
             .setCustomContentView(collapsed)
             .setCustomBigContentView(expanded)
-            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
@@ -108,31 +95,70 @@ internal object SvitloNotificationHelper {
     private fun bindStatus(
         views: RemoteViews,
         queue: String,
-        timeline: android.graphics.Bitmap,
-        endAt: Long?,
-        remaining: String,
-        expandedSubtitle: String? = null
+        window: StatusWindow,
+        timeline: android.graphics.Bitmap
     ) {
-        views.setImageViewResource(R.id.notification_icon, R.mipmap.ic_launcher)
-        views.setTextViewText(R.id.notification_title, "⚡ Світло • $queue")
+        views.setTextViewText(R.id.notification_title, "Черга $queue")
+        views.setTextViewText(R.id.notification_interval, window.intervalText)
         views.setImageViewBitmap(R.id.notification_timeline, timeline)
-        views.setViewVisibility(R.id.notification_timeline, android.view.View.VISIBLE)
-        if (endAt == null || endAt <= System.currentTimeMillis()) {
-            views.setTextViewText(R.id.notification_countdown, remaining)
+        val now = System.currentTimeMillis()
+        val changeAt = window.changeAtMillis
+        if (changeAt == null) {
+            views.setTextViewText(R.id.notification_countdown, "—")
+        } else if (changeAt <= now) {
+            views.setTextViewText(R.id.notification_countdown, "${window.changeLabel} зараз")
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            val base = SystemClock.elapsedRealtime() + endAt - System.currentTimeMillis()
-            views.setChronometer(R.id.notification_countdown, base, "залишилось %s", true)
+            val base = SystemClock.elapsedRealtime() + changeAt - now
+            views.setChronometer(
+                R.id.notification_countdown,
+                base,
+                "${window.changeLabel} через %s",
+                true
+            )
             views.setChronometerCountDown(R.id.notification_countdown, true)
         } else {
-            views.setTextViewText(R.id.notification_countdown, remaining)
-        }
-        if (expandedSubtitle == null) {
-            return
-        } else {
-            views.setTextViewText(R.id.notification_queue, "Черга $queue")
-            views.setTextViewText(R.id.notification_subtitle, expandedSubtitle)
+            views.setTextViewText(
+                R.id.notification_countdown,
+                formatRemaining(changeAt, now, window.changeLabel)
+            )
         }
     }
+
+    private fun selectStatusWindow(model: SvitloTimelineModel?): StatusWindow {
+        if (model == null) return StatusWindow("Графік недоступний", null, "")
+
+        val current = model.currentInterval
+        if (current != null && isOutage(current.state)) {
+            return StatusWindow(
+                "Відключення ${formatMinute(current.startMinute)}–${formatMinute(current.endMinute)}",
+                model.currentIntervalEndsAtMillis,
+                "Увімкнення"
+            )
+        }
+
+        val nextOutage = model.intervals.firstOrNull {
+            isOutage(it.state) && it.startMinute > model.currentMinute
+        }
+        if (nextOutage != null) {
+            return StatusWindow(
+                "Відключення ${formatMinute(nextOutage.startMinute)}–${formatMinute(nextOutage.endMinute)}",
+                model.nextOutageAtMillis,
+                "Вимкнення"
+            )
+        }
+
+        if (current != null && current.state == SvitloPowerState.ON) {
+            return StatusWindow(
+                "Світло до ${formatMinute(current.endMinute)}",
+                model.currentIntervalEndsAtMillis,
+                "Зміна"
+            )
+        }
+        return StatusWindow("Графік недоступний", null, "")
+    }
+
+    private fun isOutage(state: SvitloPowerState): Boolean =
+        state == SvitloPowerState.OFF || state == SvitloPowerState.POSSIBLE
 
     private fun openApp(context: Context, requestCode: Int): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
@@ -180,16 +206,19 @@ internal object SvitloNotificationHelper {
                 ) == PackageManager.PERMISSION_GRANTED)
     }
 
-    private fun formatRemaining(endAt: Long?): String {
-        if (endAt == null) return "Немає даних"
-        val remainingMinutes = (
-            (endAt - System.currentTimeMillis()).coerceAtLeast(0L) + 59_999L
-            ) / 60_000L
-        return if (remainingMinutes == 0L) {
-            "залишилось менше 1 хв"
+    private fun formatRemaining(changeAt: Long, now: Long, changeLabel: String): String {
+        val remainingMinutes = ((changeAt - now).coerceAtLeast(0L) + 59_999L) / 60_000L
+        if (remainingMinutes == 0L) return "$changeLabel зараз"
+        val hours = remainingMinutes / 60
+        val minutes = remainingMinutes % 60
+        val duration = if (hours == 0L) {
+            "$minutes хв"
+        } else if (minutes == 0L) {
+            "$hours год"
         } else {
-            "залишилось $remainingMinutes хв"
+            "$hours год $minutes хв"
         }
+        return "$changeLabel через $duration"
     }
 
     private fun formatMinute(minute: Int): String {

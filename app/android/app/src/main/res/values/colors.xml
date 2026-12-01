@@ -8,8 +8,5 @@
     <color name="svitlo_surface_raised">#202C3B</color>
     <color name="svitlo_text">#F4F7FB</color>
     <color name="svitlo_text_muted">#8792A4</color>
-    <color name="svitlo_status_on">#10B981</color>
-    <color name="svitlo_status_off">#E25543</color>
-    <color name="svitlo_status_possible">#E8B34B</color>
     <color name="svitlo_line">#263341</color>
 </resources>

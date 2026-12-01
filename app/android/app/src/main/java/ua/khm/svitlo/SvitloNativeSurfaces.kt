@@ -28,7 +28,6 @@ internal object SvitloNativeSurfaces {
             .putString(KEY_SUMMARY, summary)
             .apply()
 
-        SvitloWidgetRenderer.updateAll(context)
         SvitloNotificationHelper.showStatus(context, queue, model)
         refreshReminder(context, model?.nextOutageAtMillis)
         refreshAtBoundary(context, model?.currentIntervalEndsAtMillis)
