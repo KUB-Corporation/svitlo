@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T02:21:10.462+02:00",
+  "updatedAt": "2026-12-03T05:30:43.345+02:00",
   "date": "2026-12-03",
   "timezone": "Europe/Kyiv",
   "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
@@ -654,7 +654,7 @@
   },
   "yesterday": {
     "date": "2026-12-02",
-    "updatedAt": "2026-12-03T02:21:10.462+02:00",
+    "updatedAt": "2026-12-03T05:30:43.345+02:00",
     "timezone": "Europe/Kyiv",
     "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
     "sourceStatus": "live",
