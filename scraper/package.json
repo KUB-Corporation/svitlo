@@ -6,7 +6,8 @@
   "main": "fetch-schedule.js",
   "scripts": {
     "fetch": "node fetch-schedule.js",
-    "mock": "node fetch-schedule.js --mock"
+    "mock": "node fetch-schedule.js --mock",
+    "check": "node -e \"const fs=require('fs');const p=JSON.parse(fs.readFileSync('docs/status.json','utf8'));if(!p.updatedAt||!p.queues||['mock','fallback_empty'].includes(p.sourceStatus))process.exit(1)\""
   },
   "dependencies": {
     "cheerio": "^1.0.0"
