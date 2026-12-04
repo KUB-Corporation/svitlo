@@ -62,7 +62,7 @@ jobs:
             throw new Error('status.json contains invalid updatedAt');
           }
 
-          if (['mock', 'fallback_empty'].includes(status.sourceStatus)) {
+          if (!['live', 'no_outages'].includes(status.sourceStatus)) {
             throw new Error(
               `Invalid sourceStatus: ${status.sourceStatus}`
             );

@@ -5,7 +5,9 @@ const test = require('node:test');
 const {
   buildYesterdayRecord,
   extractQueuesFromHtml,
-  getKyivYesterdayDateStr
+  findCachedFallbackRecord,
+  getKyivYesterdayDateStr,
+  stampStatus
 } = require('./fetch-schedule');
 
 const todayParts = {
@@ -60,4 +62,63 @@ test('uses the previous status day when the yesterday post is no longer availabl
 
 test('calculates the previous calendar date in Kyiv time', () => {
   assert.equal(getKyivYesterdayDateStr(new Date('2026-12-01T00:30:00+02:00')), yesterdayDate);
+});
+
+test('preserves updatedAt while recording the latest check', () => {
+  const previous = {
+    updatedAt: '2026-12-01T00:00:00+02:00',
+    checkedAt: '2026-12-01T00:10:00+02:00',
+    date: '2026-12-01',
+    sourceStatus: 'live',
+    queues: {}
+  };
+  const payload = {
+    updatedAt: '2026-12-01T00:20:00+02:00',
+    date: '2026-12-01',
+    sourceStatus: 'live',
+    queues: {}
+  };
+
+  stampStatus(payload, previous);
+
+  assert.equal(payload.updatedAt, previous.updatedAt);
+  assert.equal(payload.checkedAt, '2026-12-01T00:20:00+02:00');
+});
+
+test('refreshes updatedAt when the schedule date or source status changes', () => {
+  const previous = {
+    updatedAt: '2026-12-01T00:00:00+02:00',
+    date: '2026-12-01',
+    sourceStatus: 'live',
+    queues: {}
+  };
+
+  for (const change of [
+    { date: '2026-12-02' },
+    { sourceStatus: 'no_outages' }
+  ]) {
+    const payload = {
+      ...previous,
+      ...change,
+      updatedAt: '2026-12-02T00:20:00+02:00'
+    };
+
+    stampStatus(payload, previous);
+
+    assert.equal(payload.updatedAt, '2026-12-02T00:20:00+02:00');
+    assert.equal(payload.checkedAt, payload.updatedAt);
+  }
+});
+
+test('keeps the actual date of a cached schedule when the current date is missing', () => {
+  const cached = {
+    date: yesterdayDate,
+    sourceStatus: 'live',
+    queues: { '1.1': { timeline: [{ from: '00:00', to: '24:00', on: true }] } }
+  };
+
+  assert.equal(
+    findCachedFallbackRecord(cached, '2026-12-01', yesterdayDate),
+    cached
+  );
 });

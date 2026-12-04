@@ -29,6 +29,7 @@ class SvitloNativePlugin : Plugin() {
     override fun load() {
         super.load()
         SvitloSyncWorker.ensureScheduled(context)
+        SvitloSyncWorker.enqueueRefresh(context)
     }
 
     @PluginMethod
@@ -45,6 +46,7 @@ class SvitloNativePlugin : Plugin() {
             return
         }
         SvitloSyncWorker.ensureScheduled(context)
+        SvitloSyncWorker.enqueueRefresh(context)
         refreshNativeSurfaces()
         call.resolve()
     }

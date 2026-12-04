@@ -61,6 +61,10 @@
   const dayOffsets = { yesterday: -1, today: 0, tomorrow: 1 };
   const dayLabels = { yesterday: "Вчора", today: "Сьогодні", tomorrow: "Завтра" };
 
+  function isPublishedSourceStatus(sourceStatus) {
+    return sourceStatus === "live" || sourceStatus === "no_outages";
+  }
+
   function callNative(method, payload) {
     if (!window.Capacitor?.isNativePlatform?.()) return;
     const plugin = window.Capacitor.Plugins?.SvitloNativePlugin;
@@ -237,7 +241,7 @@
     if (state.queue) {
       const schedules = {};
       for (const [date, record] of incomingRecords) {
-        if (record.sourceStatus !== "live") continue;
+        if (!isPublishedSourceStatus(record.sourceStatus)) continue;
         const queueData = record.queues?.[state.queue];
         const intervals = normalizeIntervals(rawQueueIntervals(queueData));
         if (intervals.length) schedules[date] = intervals;
@@ -354,7 +358,7 @@
       date,
       record,
       intervals,
-      published: Boolean(record && sourceStatus === "live" && intervals.length)
+      published: Boolean(record && isPublishedSourceStatus(sourceStatus) && intervals.length)
     };
   }
 
@@ -810,8 +814,13 @@
   async function fetchSchedule() {
     if (!state.queue || state.fetchInProgress) return;
     state.fetchInProgress = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8_000);
     try {
-      const response = await fetch(`${STATUS_URL}?t=${Date.now()}`, { cache: "no-store" });
+      const response = await fetch(`${STATUS_URL}?t=${Date.now()}`, {
+        cache: "no-store",
+        signal: controller.signal
+      });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       updateScheduleData(data);
@@ -823,6 +832,7 @@
     } catch (error) {
       console.warn("Schedule refresh failed", error);
     } finally {
+      window.clearTimeout(timeout);
       state.fetchInProgress = false;
     }
   }
@@ -872,6 +882,13 @@
       event.target.classList.remove("is-entering");
     }
   });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      fetchSchedule();
+      syncHeroCard();
+    }
+  });
+  window.addEventListener("online", () => fetchSchedule());
   window.addEventListener("resize", layoutHourLabels);
   elements.warn15MinToggle.addEventListener("change", (event) => {
     try {

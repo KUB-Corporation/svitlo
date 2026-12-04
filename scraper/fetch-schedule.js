@@ -7,7 +7,7 @@ const cheerio = require('cheerio');
 
 const TIMEZONE = 'Europe/Kyiv';
 const PRIMARY_URL = 'https://hoe.com.ua/page/pogodinni-vidkljuchennja';
-const NEWS_URL = 'https://hoe.com.ua/post';
+const NEWS_URL = 'https://hoe.com.ua/post/novini-kompaniji';
 const OUTPUT_PATH = path.resolve(__dirname, '..', 'docs', 'status.json');
 const ALL_QUEUES = [
   '1.1', '1.2',
@@ -279,17 +279,25 @@ function readExistingStatus() {
   }
 }
 
-function writeStatus(payload) {
-  const previous = readExistingStatus();
+function stampStatus(payload, previous) {
+  const checkedAt = payload.updatedAt;
   if (previous) {
-    const withoutUpdatedAt = (value) => {
-      const { updatedAt, ...content } = value;
+    const withoutTimestamps = (value) => {
+      const content = { ...value };
+      delete content.updatedAt;
+      delete content.checkedAt;
       return JSON.stringify(content);
     };
-    if (withoutUpdatedAt(previous) === withoutUpdatedAt(payload)) {
+    if (withoutTimestamps(previous) === withoutTimestamps(payload)) {
       payload.updatedAt = previous.updatedAt;
     }
   }
+  payload.checkedAt = checkedAt;
+}
+
+function writeStatus(payload) {
+  const previous = readExistingStatus();
+  stampStatus(payload, previous);
   const dir = path.dirname(OUTPUT_PATH);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
@@ -313,6 +321,12 @@ function findDayRecord(status, date) {
     }
   }
   return candidates.find((candidate) => candidate && candidate.date === date) || null;
+}
+
+function findCachedFallbackRecord(status, todayDate, yesterdayDate) {
+  return findDayRecord(status, todayDate)
+    || findDayRecord(status, yesterdayDate)
+    || (status?.date && status.queues ? status : null);
 }
 
 function normalizeOutages(outages) {
@@ -931,10 +945,14 @@ async function runLiveScrape() {
     let explicitNoOutages = mainParsed.explicitNoOutages;
 
     // If main page links to recent outage posts and didn't list all subqueues directly
-    if (Object.keys(todayQueues).length < 6 || Object.keys(yesterdayQueues).length < 6) {
+    if (
+      Object.keys(todayQueues).length < 6
+      || Object.keys(yesterdayQueues).length < 6
+      || Object.keys(tomorrowQueues).length < 6
+    ) {
       const candidateLinks = mainParsed.links
         .filter((l) => /\/post\//i.test(l.href))
-        .filter((l) => /(погодин|графік|відключ|гпв|змін)/i.test(`${l.text} ${l.href}`))
+        .filter((l) => /(погодин|pogodinn|графік|grafik|відключ|vidkl|гпв|gpv|змін)/i.test(`${l.text} ${l.href}`))
         .slice(0, 4)
         .map((l) => (l.href.startsWith('http') ? l.href : `https://hoe.com.ua${l.href.startsWith('/') ? '' : '/'}${l.href}`));
 
@@ -946,7 +964,7 @@ async function runLiveScrape() {
           $news('a[href*="/post/"]').each((_, el) => {
             const href = $news(el).attr('href') || '';
             const txt = $news(el).text();
-            if (/(погодин|графік|відключ|гпв|змін)/i.test(txt) && candidateLinks.length < 4) {
+            if (/(погодин|pogodinn|графік|grafik|відключ|vidkl|гпв|gpv|змін)/i.test(`${txt} ${href}`) && candidateLinks.length < 4) {
               const full = href.startsWith('http') ? href : `https://hoe.com.ua${href.startsWith('/') ? '' : '/'}${href}`;
               if (!candidateLinks.includes(full)) candidateLinks.push(full);
             }
@@ -976,7 +994,11 @@ async function runLiveScrape() {
             if (!tomorrowQueues[q]) tomorrowQueues[q] = ranges;
           }
           if (postParsed.explicitNoOutages) explicitNoOutages = true;
-          if (Object.keys(todayQueues).length >= 12 && Object.keys(yesterdayQueues).length >= 12) break;
+          if (
+            Object.keys(todayQueues).length >= 12
+            && Object.keys(yesterdayQueues).length >= 12
+            && Object.keys(tomorrowQueues).length >= 12
+          ) break;
         } catch (postErr) {
           console.warn(`[scraper] Related post error (${postUrl}):`, postErr.message);
         }
@@ -1040,9 +1062,11 @@ async function runLiveScrape() {
     console.warn('[scraper] Live scrape fallback triggered:', err.message);
 
     const canReusePreviousData = prevStatus && !['fallback_empty', 'mock'].includes(prevStatus.sourceStatus);
-    const previousToday = canReusePreviousData ? findDayRecord(prevStatus, nowParts.dateStr) : null;
+    const previousRecord = canReusePreviousData
+      ? findCachedFallbackRecord(prevStatus, nowParts.dateStr, yesterdayDateStr)
+      : null;
     const previousTomorrow = canReusePreviousData ? findDayRecord(prevStatus, tomorrowDateStr) : null;
-    const previousQueues = previousToday?.queues || {};
+    const previousQueues = previousRecord?.queues || {};
     const refreshedQueues = {};
     for (const q of ALL_QUEUES) {
       const oldQueue = previousQueues[q];
@@ -1067,7 +1091,7 @@ async function runLiveScrape() {
     const hasCachedSchedule = Object.values(refreshedQueues).some((queue) => queue.timeline.length > 0);
     const fallbackPayload = {
       updatedAt: nowIso,
-      date: nowParts.dateStr,
+      date: previousRecord?.date || nowParts.dateStr,
       timezone: TIMEZONE,
       source: PRIMARY_URL,
       sourceStatus: hasCachedSchedule || previousTomorrow ? 'cached_fallback' : 'fallback_empty',
@@ -1108,5 +1132,7 @@ if (require.main === module) {
 module.exports = {
   buildYesterdayRecord,
   extractQueuesFromHtml,
-  getKyivYesterdayDateStr
+  findCachedFallbackRecord,
+  getKyivYesterdayDateStr,
+  stampStatus
 };

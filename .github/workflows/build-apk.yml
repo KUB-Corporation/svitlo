@@ -8,6 +8,7 @@ on:
     paths:
       - "app/**"
       - ".github/workflows/build-apk.yml"
+      - "!app/www/status.json"
 
 permissions:
   contents: write

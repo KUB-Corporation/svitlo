@@ -77,12 +77,26 @@ internal data class SvitloTimelineModel(
                     timeInMillis = nowMillis
                 }
                 val date = dateString(now)
-                val record = findRecord(root, date) ?: return null
+                val foundRecord = findRecord(root, date)
+                val foundRecordDate = foundRecord?.optString("date").orEmpty()
+                val rootDate = root.optString("date")
+                val currentRecord = foundRecord?.takeIf {
+                    foundRecordDate == date
+                        || (foundRecordDate.isBlank() && (rootDate.isBlank() || rootDate == date))
+                }
+                val isMidnightTransition = now.get(Calendar.HOUR_OF_DAY) == 0
+                    && now.get(Calendar.MINUTE) < 15
+                val rootRecord = if (
+                    root.optJSONObject("queues") != null
+                    && isMidnightTransition
+                    && rootDate != date
+                ) root else null
+                val record = currentRecord ?: rootRecord ?: return null
                 val sourceStatus = record.optString(
                     "sourceStatus",
                     root.optString("sourceStatus")
                 )
-                if (sourceStatus != "live") return null
+                if (sourceStatus != "live" && sourceStatus != "no_outages") return null
 
                 val queues = record.optJSONObject("queues") ?: record
                 val queueData = queues.opt(queue)
