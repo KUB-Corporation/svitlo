@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T02:42:15.152+02:00",
+  "updatedAt": "2026-12-05T10:29:03.215+02:00",
   "date": "2026-12-05",
   "timezone": "Europe/Kyiv",
   "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
@@ -78,20 +78,21 @@
       "isLightOn": true,
       "currentPeriod": {
         "from": "00:00",
-        "to": "14:00"
+        "to": "13:00"
       },
-      "nextChangeAt": "14:00",
-      "shifted": false,
+      "nextChangeAt": "13:00",
+      "shifted": true,
       "previousEnd": null,
-      "shiftDetectedAt": null,
+      "previousStart": "14:00",
+      "shiftDetectedAt": "2026-12-05T10:29:03.215+02:00",
       "timeline": [
         {
           "from": "00:00",
-          "to": "14:00",
+          "to": "13:00",
           "on": true
         },
         {
-          "from": "14:00",
+          "from": "13:00",
           "to": "16:00",
           "on": false
         },
@@ -102,6 +103,12 @@
         }
       ],
       "outages": [
+        {
+          "from": "13:00",
+          "to": "16:00"
+        }
+      ],
+      "previousOutages": [
         {
           "from": "14:00",
           "to": "16:00"
@@ -112,20 +119,21 @@
       "isLightOn": true,
       "currentPeriod": {
         "from": "00:00",
-        "to": "16:00"
+        "to": "15:00"
       },
-      "nextChangeAt": "16:00",
-      "shifted": false,
+      "nextChangeAt": "15:00",
+      "shifted": true,
       "previousEnd": null,
-      "shiftDetectedAt": null,
+      "previousStart": "16:00",
+      "shiftDetectedAt": "2026-12-05T10:29:03.215+02:00",
       "timeline": [
         {
           "from": "00:00",
-          "to": "16:00",
+          "to": "15:00",
           "on": true
         },
         {
-          "from": "16:00",
+          "from": "15:00",
           "to": "18:00",
           "on": false
         },
@@ -136,6 +144,12 @@
         }
       ],
       "outages": [
+        {
+          "from": "15:00",
+          "to": "18:00"
+        }
+      ],
+      "previousOutages": [
         {
           "from": "16:00",
           "to": "18:00"
@@ -209,15 +223,25 @@
       "isLightOn": true,
       "currentPeriod": {
         "from": "00:00",
-        "to": "20:00"
+        "to": "13:00"
       },
-      "nextChangeAt": "20:00",
+      "nextChangeAt": "13:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
+          "to": "13:00",
+          "on": true
+        },
+        {
+          "from": "13:00",
+          "to": "15:00",
+          "on": false
+        },
+        {
+          "from": "15:00",
           "to": "20:00",
           "on": true
         },
@@ -233,6 +257,16 @@
         }
       ],
       "outages": [
+        {
+          "from": "13:00",
+          "to": "15:00"
+        },
+        {
+          "from": "20:00",
+          "to": "22:00"
+        }
+      ],
+      "previousOutages": [
         {
           "from": "20:00",
           "to": "22:00"
@@ -280,9 +314,9 @@
         "to": "11:00"
       },
       "nextChangeAt": "11:00",
-      "shifted": false,
-      "previousEnd": null,
-      "shiftDetectedAt": null,
+      "shifted": true,
+      "previousEnd": "14:00",
+      "shiftDetectedAt": "2026-12-05T10:29:03.215+02:00",
       "timeline": [
         {
           "from": "00:00",
@@ -291,11 +325,11 @@
         },
         {
           "from": "11:00",
-          "to": "14:00",
+          "to": "13:00",
           "on": false
         },
         {
-          "from": "14:00",
+          "from": "13:00",
           "to": "24:00",
           "on": true
         }
@@ -303,23 +337,39 @@
       "outages": [
         {
           "from": "11:00",
+          "to": "13:00"
+        }
+      ],
+      "previousOutages": [
+        {
+          "from": "11:00",
           "to": "14:00"
         }
       ]
     },
     "5.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "18:00"
+        "from": "10:00",
+        "to": "13:00"
       },
-      "nextChangeAt": "18:00",
+      "nextChangeAt": "13:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
+          "to": "10:00",
+          "on": true
+        },
+        {
+          "from": "10:00",
+          "to": "13:00",
+          "on": false
+        },
+        {
+          "from": "13:00",
           "to": "18:00",
           "on": true
         },
@@ -335,6 +385,16 @@
         }
       ],
       "outages": [
+        {
+          "from": "10:00",
+          "to": "13:00"
+        },
+        {
+          "from": "18:00",
+          "to": "20:00"
+        }
+      ],
+      "previousOutages": [
         {
           "from": "18:00",
           "to": "20:00"
@@ -376,12 +436,12 @@
       ]
     },
     "6.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "08:00"
+        "from": "08:00",
+        "to": "11:00"
       },
-      "nextChangeAt": "08:00",
+      "nextChangeAt": "11:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -412,7 +472,7 @@
   },
   "yesterday": {
     "date": "2026-12-04",
-    "updatedAt": "2026-12-05T02:42:15.152+02:00",
+    "updatedAt": "2026-12-05T10:29:03.215+02:00",
     "timezone": "Europe/Kyiv",
     "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
     "sourceStatus": "live",
@@ -1004,5 +1064,5 @@
     }
   },
   "tomorrow": null,
-  "checkedAt": "2026-12-05T02:42:15.152+02:00"
+  "checkedAt": "2026-12-05T10:29:03.215+02:00"
 }
