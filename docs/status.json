@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T19:27:18.844+02:00",
+  "updatedAt": "2026-12-05T23:10:39.828+02:00",
   "date": "2026-12-05",
   "timezone": "Europe/Kyiv",
   "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
@@ -7,12 +7,12 @@
   "region": "Хмельницька область",
   "queues": {
     "1.1": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "18:00",
-        "to": "22:00"
+        "from": "22:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "22:00",
+      "nextChangeAt": "24:00",
       "shifted": true,
       "previousEnd": null,
       "previousStart": "16:00",
@@ -97,16 +97,15 @@
       ]
     },
     "2.1": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "19:00",
-        "to": "22:00"
+        "from": "22:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "22:00",
-      "shifted": true,
+      "nextChangeAt": "24:00",
+      "shifted": false,
       "previousEnd": null,
-      "previousStart": "14:00",
-      "shiftDetectedAt": "2026-12-05T10:29:03.215+02:00",
+      "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
@@ -152,12 +151,12 @@
       ]
     },
     "2.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "19:00",
-        "to": "22:00"
+        "from": "22:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "22:00",
+      "nextChangeAt": "24:00",
       "shifted": true,
       "previousEnd": "18:00",
       "shiftDetectedAt": "2026-12-05T15:34:12.354+02:00",
@@ -201,15 +200,15 @@
       ]
     },
     "3.1": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "18:00",
-        "to": "21:00"
+        "from": "21:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "21:00",
-      "shifted": true,
-      "previousEnd": "20:00",
-      "shiftDetectedAt": "2026-12-05T15:34:12.354+02:00",
+      "nextChangeAt": "24:00",
+      "shifted": false,
+      "previousEnd": null,
+      "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
@@ -241,12 +240,12 @@
       ]
     },
     "3.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "14:00",
-        "to": "21:00"
+        "from": "21:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "21:00",
+      "nextChangeAt": "24:00",
       "shifted": true,
       "previousEnd": null,
       "previousStart": "22:00",
@@ -293,13 +292,13 @@
     "4.1": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "15:00",
-        "to": "20:00"
+        "from": "23:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "20:00",
-      "shifted": true,
-      "previousEnd": "22:00",
-      "shiftDetectedAt": "2026-12-05T15:34:12.354+02:00",
+      "nextChangeAt": "24:00",
+      "shifted": false,
+      "previousEnd": null,
+      "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
@@ -351,10 +350,10 @@
     "4.2": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "17:00",
-        "to": "20:00"
+        "from": "22:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "20:00",
+      "nextChangeAt": "24:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -403,12 +402,12 @@
       ]
     },
     "5.1": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "13:00",
-        "to": "20:00"
+        "from": "20:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "20:00",
+      "nextChangeAt": "24:00",
       "shifted": true,
       "previousEnd": "14:00",
       "shiftDetectedAt": "2026-12-05T10:29:03.215+02:00",
@@ -452,16 +451,15 @@
       ]
     },
     "5.2": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "17:00",
-        "to": "20:00"
+        "from": "20:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "20:00",
-      "shifted": true,
+      "nextChangeAt": "24:00",
+      "shifted": false,
       "previousEnd": null,
-      "previousStart": "18:00",
-      "shiftDetectedAt": "2026-12-05T15:34:12.354+02:00",
+      "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
@@ -513,10 +511,10 @@
     "6.1": {
       "isLightOn": false,
       "currentPeriod": {
-        "from": "18:00",
-        "to": "20:00"
+        "from": "23:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "20:00",
+      "nextChangeAt": "24:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -574,12 +572,12 @@
       ]
     },
     "6.2": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "16:00",
-        "to": "20:00"
+        "from": "20:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "20:00",
+      "nextChangeAt": "24:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -630,7 +628,7 @@
   },
   "yesterday": {
     "date": "2026-12-04",
-    "updatedAt": "2026-12-05T19:27:18.844+02:00",
+    "updatedAt": "2026-12-05T23:10:39.828+02:00",
     "timezone": "Europe/Kyiv",
     "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
     "sourceStatus": "live",
@@ -1221,6 +1219,375 @@
       }
     }
   },
-  "tomorrow": null,
-  "checkedAt": "2026-12-05T19:27:18.844+02:00"
+  "tomorrow": {
+    "date": "2026-12-06",
+    "queues": {
+      "1.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "08:00",
+            "on": true
+          },
+          {
+            "from": "08:00",
+            "to": "10:00",
+            "on": false
+          },
+          {
+            "from": "10:00",
+            "to": "16:00",
+            "on": true
+          },
+          {
+            "from": "16:00",
+            "to": "19:00",
+            "on": false
+          },
+          {
+            "from": "19:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "08:00",
+            "to": "10:00"
+          },
+          {
+            "from": "16:00",
+            "to": "19:00"
+          }
+        ]
+      },
+      "1.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "12:00",
+            "on": true
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "on": false
+          },
+          {
+            "from": "16:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "12:00",
+            "to": "16:00"
+          }
+        ]
+      },
+      "2.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "16:00",
+            "on": true
+          },
+          {
+            "from": "16:00",
+            "to": "20:00",
+            "on": false
+          },
+          {
+            "from": "20:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "16:00",
+            "to": "20:00"
+          }
+        ]
+      },
+      "2.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "08:00",
+            "on": true
+          },
+          {
+            "from": "08:00",
+            "to": "10:00",
+            "on": false
+          },
+          {
+            "from": "10:00",
+            "to": "19:00",
+            "on": true
+          },
+          {
+            "from": "19:00",
+            "to": "22:00",
+            "on": false
+          },
+          {
+            "from": "22:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "08:00",
+            "to": "10:00"
+          },
+          {
+            "from": "19:00",
+            "to": "22:00"
+          }
+        ]
+      },
+      "3.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "16:00",
+            "on": true
+          },
+          {
+            "from": "16:00",
+            "to": "20:00",
+            "on": false
+          },
+          {
+            "from": "20:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "16:00",
+            "to": "20:00"
+          }
+        ]
+      },
+      "3.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "10:00",
+            "on": true
+          },
+          {
+            "from": "10:00",
+            "to": "13:00",
+            "on": false
+          },
+          {
+            "from": "13:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "10:00",
+            "to": "13:00"
+          }
+        ]
+      },
+      "4.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "16:00",
+            "on": true
+          },
+          {
+            "from": "16:00",
+            "to": "19:00",
+            "on": false
+          },
+          {
+            "from": "19:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "16:00",
+            "to": "19:00"
+          }
+        ]
+      },
+      "4.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "13:00",
+            "on": true
+          },
+          {
+            "from": "13:00",
+            "to": "16:00",
+            "on": false
+          },
+          {
+            "from": "16:00",
+            "to": "22:00",
+            "on": true
+          },
+          {
+            "from": "22:00",
+            "to": "24:00",
+            "on": false
+          }
+        ],
+        "outages": [
+          {
+            "from": "13:00",
+            "to": "16:00"
+          },
+          {
+            "from": "22:00",
+            "to": "24:00"
+          }
+        ]
+      },
+      "5.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "10:00",
+            "on": true
+          },
+          {
+            "from": "10:00",
+            "to": "13:00",
+            "on": false
+          },
+          {
+            "from": "13:00",
+            "to": "19:00",
+            "on": true
+          },
+          {
+            "from": "19:00",
+            "to": "22:00",
+            "on": false
+          },
+          {
+            "from": "22:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "10:00",
+            "to": "13:00"
+          },
+          {
+            "from": "19:00",
+            "to": "22:00"
+          }
+        ]
+      },
+      "5.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "16:00",
+            "on": true
+          },
+          {
+            "from": "16:00",
+            "to": "20:00",
+            "on": false
+          },
+          {
+            "from": "20:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "16:00",
+            "to": "20:00"
+          }
+        ]
+      },
+      "6.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "13:00",
+            "on": true
+          },
+          {
+            "from": "13:00",
+            "to": "16:00",
+            "on": false
+          },
+          {
+            "from": "16:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "13:00",
+            "to": "16:00"
+          }
+        ]
+      },
+      "6.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "12:00",
+            "on": true
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "on": false
+          },
+          {
+            "from": "16:00",
+            "to": "20:00",
+            "on": true
+          },
+          {
+            "from": "20:00",
+            "to": "22:00",
+            "on": false
+          },
+          {
+            "from": "22:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "12:00",
+            "to": "16:00"
+          },
+          {
+            "from": "20:00",
+            "to": "22:00"
+          }
+        ]
+      }
+    }
+  },
+  "checkedAt": "2026-12-05T23:10:39.828+02:00"
 }
