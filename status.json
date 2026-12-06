@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T05:22:33.867+02:00",
+  "updatedAt": "2026-12-06T14:16:27.934+02:00",
   "date": "2026-12-06",
   "timezone": "Europe/Kyiv",
   "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
@@ -9,10 +9,10 @@
     "1.1": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "08:00"
+        "from": "10:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "08:00",
+      "nextChangeAt": "16:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -55,12 +55,12 @@
       ]
     },
     "1.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -125,21 +125,21 @@
     "2.2": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "08:00"
+        "from": "10:00",
+        "to": "19:00"
       },
-      "nextChangeAt": "08:00",
+      "nextChangeAt": "19:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
-          "to": "08:00",
+          "to": "07:00",
           "on": true
         },
         {
-          "from": "08:00",
+          "from": "07:00",
           "to": "10:00",
           "on": false
         },
@@ -160,6 +160,16 @@
         }
       ],
       "outages": [
+        {
+          "from": "07:00",
+          "to": "10:00"
+        },
+        {
+          "from": "19:00",
+          "to": "22:00"
+        }
+      ],
+      "previousOutages": [
         {
           "from": "08:00",
           "to": "10:00"
@@ -207,10 +217,10 @@
     "3.2": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "10:00"
+        "from": "13:00",
+        "to": "24:00"
       },
-      "nextChangeAt": "10:00",
+      "nextChangeAt": "24:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -273,12 +283,12 @@
       ]
     },
     "4.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "13:00"
+        "from": "13:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "13:00",
+      "nextChangeAt": "16:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -318,10 +328,10 @@
     "5.1": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "10:00"
+        "from": "13:00",
+        "to": "19:00"
       },
-      "nextChangeAt": "10:00",
+      "nextChangeAt": "19:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -398,12 +408,12 @@
       ]
     },
     "6.1": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "13:00"
+        "from": "13:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "13:00",
+      "nextChangeAt": "16:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -432,12 +442,12 @@
       ]
     },
     "6.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -482,7 +492,7 @@
   },
   "yesterday": {
     "date": "2026-12-05",
-    "updatedAt": "2026-12-06T05:22:33.867+02:00",
+    "updatedAt": "2026-12-06T14:16:27.934+02:00",
     "timezone": "Europe/Kyiv",
     "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
     "sourceStatus": "live",
@@ -1000,5 +1010,5 @@
     }
   },
   "tomorrow": null,
-  "checkedAt": "2026-12-06T05:22:33.867+02:00"
+  "checkedAt": "2026-12-06T14:16:27.934+02:00"
 }
