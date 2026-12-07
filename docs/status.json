@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T10:56:56.870+02:00",
+  "updatedAt": "2026-12-07T13:25:07.587+02:00",
   "date": "2026-12-07",
   "timezone": "Europe/Kyiv",
   "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
@@ -7,12 +7,12 @@
   "region": "Хмельницька область",
   "queues": {
     "1.1": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": true,
       "previousEnd": "14:00",
       "previousStart": "10:00",
@@ -61,12 +61,12 @@
       ]
     },
     "1.2": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "08:30",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": true,
       "previousEnd": "14:00",
       "previousStart": "10:00",
@@ -174,12 +174,12 @@
       ]
     },
     "2.2": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "08:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": true,
       "previousEnd": "14:00",
       "previousStart": "10:00",
@@ -229,12 +229,12 @@
       ]
     },
     "3.1": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "08:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "17:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "17:00",
       "shifted": true,
       "previousEnd": "18:00",
       "previousStart": "14:00",
@@ -288,12 +288,12 @@
       ]
     },
     "3.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "08:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": true,
       "previousEnd": "18:00",
       "previousStart": "14:00",
@@ -361,12 +361,12 @@
       ]
     },
     "4.1": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "08:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": true,
       "previousEnd": "17:00",
       "previousStart": "14:00",
@@ -434,12 +434,12 @@
       ]
     },
     "4.2": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "08:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "14:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "14:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -502,12 +502,12 @@
       ]
     },
     "5.1": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "08:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": true,
       "previousEnd": "10:00",
       "shiftDetectedAt": "2026-12-07T10:56:56.870+02:00",
@@ -560,12 +560,12 @@
       ]
     },
     "5.2": {
-      "isLightOn": true,
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "00:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "16:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "16:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -676,12 +676,12 @@
       ]
     },
     "6.2": {
-      "isLightOn": false,
+      "isLightOn": true,
       "currentPeriod": {
-        "from": "08:00",
-        "to": "12:00"
+        "from": "12:00",
+        "to": "14:00"
       },
-      "nextChangeAt": "12:00",
+      "nextChangeAt": "14:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -732,7 +732,7 @@
   },
   "yesterday": {
     "date": "2026-12-06",
-    "updatedAt": "2026-12-07T10:56:56.870+02:00",
+    "updatedAt": "2026-12-07T13:25:07.587+02:00",
     "timezone": "Europe/Kyiv",
     "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
     "sourceStatus": "live",
@@ -1116,5 +1116,5 @@
     }
   },
   "tomorrow": null,
-  "checkedAt": "2026-12-07T10:56:56.870+02:00"
+  "checkedAt": "2026-12-07T13:25:07.587+02:00"
 }
