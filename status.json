@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11T22:10:12.522+02:00",
-  "date": "2026-12-11",
+  "updatedAt": "2026-12-12T12:31:17.200+02:00",
+  "date": "2026-12-12",
   "timezone": "Europe/Kyiv",
   "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
   "sourceStatus": "live",
@@ -9,548 +9,212 @@
     "1.1": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "22:00",
-        "to": "24:00"
+        "from": "10:00",
+        "to": "17:00"
       },
-      "nextChangeAt": "24:00",
+      "nextChangeAt": "17:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
-          "to": "12:00",
+          "to": "06:00",
           "on": true
         },
         {
-          "from": "12:00",
-          "to": "16:00",
+          "from": "06:00",
+          "to": "10:00",
           "on": false
         },
         {
-          "from": "16:00",
-          "to": "19:00",
+          "from": "10:00",
+          "to": "17:00",
           "on": true
         },
         {
-          "from": "19:00",
-          "to": "22:00",
+          "from": "17:00",
+          "to": "20:00",
           "on": false
         },
         {
-          "from": "22:00",
+          "from": "20:00",
           "to": "24:00",
           "on": true
         }
       ],
       "outages": [
         {
-          "from": "12:00",
-          "to": "16:00"
+          "from": "06:00",
+          "to": "10:00"
         },
         {
-          "from": "19:00",
-          "to": "22:00"
-        }
-      ],
-      "previousOutages": [
-        {
-          "from": "00:00",
-          "to": "02:00"
-        },
-        {
-          "from": "12:00",
-          "to": "16:00"
-        },
-        {
-          "from": "19:00",
-          "to": "22:00"
+          "from": "17:00",
+          "to": "20:00"
         }
       ]
     },
     "1.2": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "22:00",
-        "to": "24:00"
+        "from": "10:00",
+        "to": "17:00"
       },
-      "nextChangeAt": "24:00",
+      "nextChangeAt": "17:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
-          "to": "11:00",
+          "to": "06:00",
           "on": true
         },
         {
-          "from": "11:00",
-          "to": "16:00",
+          "from": "06:00",
+          "to": "10:00",
           "on": false
         },
         {
-          "from": "16:00",
-          "to": "20:00",
+          "from": "10:00",
+          "to": "17:00",
           "on": true
+        },
+        {
+          "from": "17:00",
+          "to": "20:00",
+          "on": false
         },
         {
           "from": "20:00",
-          "to": "22:00",
-          "on": false
-        },
-        {
-          "from": "22:00",
           "to": "24:00",
           "on": true
         }
       ],
       "outages": [
         {
-          "from": "11:00",
-          "to": "16:00"
+          "from": "06:00",
+          "to": "10:00"
         },
         {
-          "from": "20:00",
-          "to": "22:00"
+          "from": "17:00",
+          "to": "20:00"
         }
       ]
     },
     "2.1": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "22:00",
-        "to": "24:00"
+        "from": "12:00",
+        "to": "17:00"
       },
-      "nextChangeAt": "24:00",
+      "nextChangeAt": "17:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
-          "to": "12:00",
+          "to": "08:00",
           "on": true
+        },
+        {
+          "from": "08:00",
+          "to": "12:00",
+          "on": false
         },
         {
           "from": "12:00",
-          "to": "16:00",
-          "on": false
-        },
-        {
-          "from": "16:00",
-          "to": "19:00",
+          "to": "17:00",
           "on": true
         },
         {
-          "from": "19:00",
-          "to": "22:00",
+          "from": "17:00",
+          "to": "21:00",
           "on": false
         },
         {
-          "from": "22:00",
+          "from": "21:00",
           "to": "24:00",
           "on": true
         }
       ],
       "outages": [
         {
-          "from": "12:00",
-          "to": "16:00"
+          "from": "08:00",
+          "to": "12:00"
         },
         {
-          "from": "19:00",
-          "to": "22:00"
+          "from": "17:00",
+          "to": "21:00"
         }
       ],
       "previousOutages": [
         {
-          "from": "02:00",
-          "to": "05:00"
+          "from": "08:00",
+          "to": "10:00"
         },
         {
-          "from": "12:00",
-          "to": "16:00"
-        },
-        {
-          "from": "19:00",
-          "to": "22:00"
+          "from": "17:00",
+          "to": "21:00"
         }
       ]
     },
     "2.2": {
       "isLightOn": true,
       "currentPeriod": {
-        "from": "22:00",
-        "to": "24:00"
+        "from": "10:00",
+        "to": "13:00"
       },
-      "nextChangeAt": "24:00",
+      "nextChangeAt": "13:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
-          "to": "12:00",
+          "to": "08:00",
           "on": true
         },
         {
-          "from": "12:00",
-          "to": "16:00",
+          "from": "08:00",
+          "to": "10:00",
           "on": false
         },
         {
-          "from": "16:00",
-          "to": "19:00",
+          "from": "10:00",
+          "to": "13:00",
           "on": true
         },
         {
-          "from": "19:00",
-          "to": "22:00",
+          "from": "13:00",
+          "to": "17:00",
           "on": false
         },
         {
-          "from": "22:00",
+          "from": "17:00",
           "to": "24:00",
           "on": true
         }
       ],
       "outages": [
         {
-          "from": "12:00",
-          "to": "16:00"
+          "from": "08:00",
+          "to": "10:00"
         },
         {
-          "from": "19:00",
-          "to": "22:00"
+          "from": "13:00",
+          "to": "17:00"
         }
       ]
     },
     "3.1": {
-      "isLightOn": true,
-      "currentPeriod": {
-        "from": "15:00",
-        "to": "24:00"
-      },
-      "nextChangeAt": "24:00",
-      "shifted": false,
-      "previousEnd": null,
-      "shiftDetectedAt": null,
-      "timeline": [
-        {
-          "from": "00:00",
-          "to": "12:00",
-          "on": true
-        },
-        {
-          "from": "12:00",
-          "to": "15:00",
-          "on": false
-        },
-        {
-          "from": "15:00",
-          "to": "24:00",
-          "on": true
-        }
-      ],
-      "outages": [
-        {
-          "from": "12:00",
-          "to": "15:00"
-        }
-      ],
-      "previousOutages": [
-        {
-          "from": "05:00",
-          "to": "08:00"
-        },
-        {
-          "from": "12:00",
-          "to": "15:00"
-        }
-      ]
-    },
-    "3.2": {
       "isLightOn": false,
       "currentPeriod": {
-        "from": "22:00",
-        "to": "24:00"
+        "from": "10:00",
+        "to": "13:00"
       },
-      "nextChangeAt": "24:00",
-      "shifted": false,
-      "previousEnd": null,
-      "shiftDetectedAt": null,
-      "timeline": [
-        {
-          "from": "00:00",
-          "to": "09:00",
-          "on": true
-        },
-        {
-          "from": "09:00",
-          "to": "12:00",
-          "on": false
-        },
-        {
-          "from": "12:00",
-          "to": "16:00",
-          "on": true
-        },
-        {
-          "from": "16:00",
-          "to": "19:00",
-          "on": false
-        },
-        {
-          "from": "19:00",
-          "to": "22:00",
-          "on": true
-        },
-        {
-          "from": "22:00",
-          "to": "24:00",
-          "on": false
-        }
-      ],
-      "outages": [
-        {
-          "from": "09:00",
-          "to": "12:00"
-        },
-        {
-          "from": "16:00",
-          "to": "19:00"
-        },
-        {
-          "from": "22:00",
-          "to": "24:00"
-        }
-      ]
-    },
-    "4.1": {
-      "isLightOn": false,
-      "currentPeriod": {
-        "from": "22:00",
-        "to": "24:00"
-      },
-      "nextChangeAt": "24:00",
-      "shifted": false,
-      "previousEnd": null,
-      "shiftDetectedAt": null,
-      "timeline": [
-        {
-          "from": "00:00",
-          "to": "08:00",
-          "on": true
-        },
-        {
-          "from": "08:00",
-          "to": "12:00",
-          "on": false
-        },
-        {
-          "from": "12:00",
-          "to": "14:00",
-          "on": true
-        },
-        {
-          "from": "14:00",
-          "to": "16:00",
-          "on": false
-        },
-        {
-          "from": "16:00",
-          "to": "22:00",
-          "on": true
-        },
-        {
-          "from": "22:00",
-          "to": "24:00",
-          "on": false
-        }
-      ],
-      "outages": [
-        {
-          "from": "08:00",
-          "to": "12:00"
-        },
-        {
-          "from": "14:00",
-          "to": "16:00"
-        },
-        {
-          "from": "22:00",
-          "to": "24:00"
-        }
-      ],
-      "previousOutages": [
-        {
-          "from": "08:00",
-          "to": "12:00"
-        },
-        {
-          "from": "22:00",
-          "to": "24:00"
-        }
-      ]
-    },
-    "4.2": {
-      "isLightOn": true,
-      "currentPeriod": {
-        "from": "20:00",
-        "to": "24:00"
-      },
-      "nextChangeAt": "24:00",
-      "shifted": false,
-      "previousEnd": null,
-      "shiftDetectedAt": null,
-      "timeline": [
-        {
-          "from": "00:00",
-          "to": "09:00",
-          "on": true
-        },
-        {
-          "from": "09:00",
-          "to": "12:00",
-          "on": false
-        },
-        {
-          "from": "12:00",
-          "to": "16:00",
-          "on": true
-        },
-        {
-          "from": "16:00",
-          "to": "20:00",
-          "on": false
-        },
-        {
-          "from": "20:00",
-          "to": "24:00",
-          "on": true
-        }
-      ],
-      "outages": [
-        {
-          "from": "09:00",
-          "to": "12:00"
-        },
-        {
-          "from": "16:00",
-          "to": "20:00"
-        }
-      ]
-    },
-    "5.1": {
-      "isLightOn": true,
-      "currentPeriod": {
-        "from": "19:00",
-        "to": "24:00"
-      },
-      "nextChangeAt": "24:00",
-      "shifted": false,
-      "previousEnd": null,
-      "shiftDetectedAt": null,
-      "timeline": [
-        {
-          "from": "00:00",
-          "to": "08:00",
-          "on": true
-        },
-        {
-          "from": "08:00",
-          "to": "12:00",
-          "on": false
-        },
-        {
-          "from": "12:00",
-          "to": "16:00",
-          "on": true
-        },
-        {
-          "from": "16:00",
-          "to": "19:00",
-          "on": false
-        },
-        {
-          "from": "19:00",
-          "to": "24:00",
-          "on": true
-        }
-      ],
-      "outages": [
-        {
-          "from": "08:00",
-          "to": "12:00"
-        },
-        {
-          "from": "16:00",
-          "to": "19:00"
-        }
-      ],
-      "previousOutages": [
-        {
-          "from": "08:00",
-          "to": "11:00"
-        },
-        {
-          "from": "16:00",
-          "to": "19:00"
-        }
-      ]
-    },
-    "5.2": {
-      "isLightOn": true,
-      "currentPeriod": {
-        "from": "20:00",
-        "to": "24:00"
-      },
-      "nextChangeAt": "24:00",
-      "shifted": false,
-      "previousEnd": null,
-      "shiftDetectedAt": null,
-      "timeline": [
-        {
-          "from": "00:00",
-          "to": "16:00",
-          "on": true
-        },
-        {
-          "from": "16:00",
-          "to": "20:00",
-          "on": false
-        },
-        {
-          "from": "20:00",
-          "to": "24:00",
-          "on": true
-        }
-      ],
-      "outages": [
-        {
-          "from": "16:00",
-          "to": "20:00"
-        }
-      ],
-      "previousOutages": [
-        {
-          "from": "06:00",
-          "to": "09:00"
-        },
-        {
-          "from": "16:00",
-          "to": "20:00"
-        }
-      ]
-    },
-    "6.1": {
-      "isLightOn": false,
-      "currentPeriod": {
-        "from": "22:00",
-        "to": "24:00"
-      },
-      "nextChangeAt": "24:00",
+      "nextChangeAt": "13:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
@@ -562,83 +226,113 @@
         },
         {
           "from": "10:00",
-          "to": "12:00",
+          "to": "13:00",
           "on": false
         },
         {
-          "from": "12:00",
-          "to": "15:00",
-          "on": true
-        },
-        {
-          "from": "15:00",
+          "from": "13:00",
           "to": "19:00",
-          "on": false
+          "on": true
         },
         {
           "from": "19:00",
           "to": "22:00",
-          "on": true
+          "on": false
         },
         {
           "from": "22:00",
           "to": "24:00",
-          "on": false
+          "on": true
         }
       ],
       "outages": [
         {
           "from": "10:00",
-          "to": "12:00"
+          "to": "13:00"
         },
         {
-          "from": "15:00",
-          "to": "19:00"
-        },
-        {
-          "from": "22:00",
-          "to": "24:00"
-        }
-      ],
-      "previousOutages": [
-        {
-          "from": "15:00",
-          "to": "19:00"
-        },
-        {
-          "from": "22:00",
-          "to": "24:00"
+          "from": "19:00",
+          "to": "22:00"
         }
       ]
     },
-    "6.2": {
-      "isLightOn": true,
+    "3.2": {
+      "isLightOn": false,
       "currentPeriod": {
-        "from": "20:00",
-        "to": "24:00"
+        "from": "10:00",
+        "to": "13:00"
       },
-      "nextChangeAt": "24:00",
+      "nextChangeAt": "13:00",
       "shifted": false,
       "previousEnd": null,
       "shiftDetectedAt": null,
       "timeline": [
         {
           "from": "00:00",
-          "to": "12:00",
+          "to": "10:00",
           "on": true
         },
         {
-          "from": "12:00",
-          "to": "14:00",
+          "from": "10:00",
+          "to": "13:00",
           "on": false
         },
         {
-          "from": "14:00",
+          "from": "13:00",
           "to": "16:00",
           "on": true
         },
         {
           "from": "16:00",
+          "to": "19:00",
+          "on": false
+        },
+        {
+          "from": "19:00",
+          "to": "24:00",
+          "on": true
+        }
+      ],
+      "outages": [
+        {
+          "from": "10:00",
+          "to": "13:00"
+        },
+        {
+          "from": "16:00",
+          "to": "19:00"
+        }
+      ]
+    },
+    "4.1": {
+      "isLightOn": false,
+      "currentPeriod": {
+        "from": "09:00",
+        "to": "13:00"
+      },
+      "nextChangeAt": "13:00",
+      "shifted": true,
+      "previousEnd": null,
+      "previousStart": "10:00",
+      "shiftDetectedAt": "2026-12-12T12:31:17.200+02:00",
+      "timeline": [
+        {
+          "from": "00:00",
+          "to": "09:00",
+          "on": true
+        },
+        {
+          "from": "09:00",
+          "to": "13:00",
+          "on": false
+        },
+        {
+          "from": "13:00",
+          "to": "17:00",
+          "on": true
+        },
+        {
+          "from": "17:00",
           "to": "20:00",
           "on": false
         },
@@ -650,29 +344,268 @@
       ],
       "outages": [
         {
-          "from": "12:00",
-          "to": "14:00"
+          "from": "09:00",
+          "to": "13:00"
         },
         {
-          "from": "16:00",
+          "from": "17:00",
           "to": "20:00"
         }
       ],
       "previousOutages": [
         {
+          "from": "10:00",
+          "to": "13:00"
+        },
+        {
+          "from": "17:00",
+          "to": "20:00"
+        }
+      ]
+    },
+    "4.2": {
+      "isLightOn": false,
+      "currentPeriod": {
+        "from": "10:00",
+        "to": "13:00"
+      },
+      "nextChangeAt": "13:00",
+      "shifted": false,
+      "previousEnd": null,
+      "shiftDetectedAt": null,
+      "timeline": [
+        {
+          "from": "00:00",
+          "to": "10:00",
+          "on": true
+        },
+        {
+          "from": "10:00",
+          "to": "13:00",
+          "on": false
+        },
+        {
+          "from": "13:00",
+          "to": "20:00",
+          "on": true
+        },
+        {
+          "from": "20:00",
+          "to": "22:00",
+          "on": false
+        },
+        {
+          "from": "22:00",
+          "to": "24:00",
+          "on": true
+        }
+      ],
+      "outages": [
+        {
+          "from": "10:00",
+          "to": "13:00"
+        },
+        {
+          "from": "20:00",
+          "to": "22:00"
+        }
+      ]
+    },
+    "5.1": {
+      "isLightOn": true,
+      "currentPeriod": {
+        "from": "00:00",
+        "to": "13:00"
+      },
+      "nextChangeAt": "13:00",
+      "shifted": false,
+      "previousEnd": null,
+      "shiftDetectedAt": null,
+      "timeline": [
+        {
+          "from": "00:00",
+          "to": "13:00",
+          "on": true
+        },
+        {
+          "from": "13:00",
+          "to": "17:00",
+          "on": false
+        },
+        {
+          "from": "17:00",
+          "to": "22:00",
+          "on": true
+        },
+        {
+          "from": "22:00",
+          "to": "24:00",
+          "on": false
+        }
+      ],
+      "outages": [
+        {
+          "from": "13:00",
+          "to": "17:00"
+        },
+        {
+          "from": "22:00",
+          "to": "24:00"
+        }
+      ]
+    },
+    "5.2": {
+      "isLightOn": true,
+      "currentPeriod": {
+        "from": "00:00",
+        "to": "13:00"
+      },
+      "nextChangeAt": "13:00",
+      "shifted": false,
+      "previousEnd": null,
+      "shiftDetectedAt": null,
+      "timeline": [
+        {
+          "from": "00:00",
+          "to": "13:00",
+          "on": true
+        },
+        {
+          "from": "13:00",
+          "to": "17:00",
+          "on": false
+        },
+        {
+          "from": "17:00",
+          "to": "22:00",
+          "on": true
+        },
+        {
+          "from": "22:00",
+          "to": "24:00",
+          "on": false
+        }
+      ],
+      "outages": [
+        {
+          "from": "13:00",
+          "to": "17:00"
+        },
+        {
+          "from": "22:00",
+          "to": "24:00"
+        }
+      ]
+    },
+    "6.1": {
+      "isLightOn": true,
+      "currentPeriod": {
+        "from": "08:00",
+        "to": "13:00"
+      },
+      "nextChangeAt": "13:00",
+      "shifted": false,
+      "previousEnd": null,
+      "shiftDetectedAt": null,
+      "timeline": [
+        {
+          "from": "00:00",
+          "to": "06:00",
+          "on": true
+        },
+        {
           "from": "06:00",
-          "to": "09:00"
+          "to": "08:00",
+          "on": false
+        },
+        {
+          "from": "08:00",
+          "to": "13:00",
+          "on": true
+        },
+        {
+          "from": "13:00",
+          "to": "17:00",
+          "on": false
+        },
+        {
+          "from": "17:00",
+          "to": "20:00",
+          "on": true
+        },
+        {
+          "from": "20:00",
+          "to": "22:00",
+          "on": false
+        },
+        {
+          "from": "22:00",
+          "to": "24:00",
+          "on": true
+        }
+      ],
+      "outages": [
+        {
+          "from": "06:00",
+          "to": "08:00"
+        },
+        {
+          "from": "13:00",
+          "to": "17:00"
+        },
+        {
+          "from": "20:00",
+          "to": "22:00"
+        }
+      ]
+    },
+    "6.2": {
+      "isLightOn": false,
+      "currentPeriod": {
+        "from": "12:00",
+        "to": "16:00"
+      },
+      "nextChangeAt": "16:00",
+      "shifted": false,
+      "previousEnd": null,
+      "shiftDetectedAt": null,
+      "timeline": [
+        {
+          "from": "00:00",
+          "to": "12:00",
+          "on": true
+        },
+        {
+          "from": "12:00",
+          "to": "16:00",
+          "on": false
         },
         {
           "from": "16:00",
-          "to": "20:00"
+          "to": "21:00",
+          "on": true
+        },
+        {
+          "from": "21:00",
+          "to": "24:00",
+          "on": false
+        }
+      ],
+      "outages": [
+        {
+          "from": "12:00",
+          "to": "16:00"
+        },
+        {
+          "from": "21:00",
+          "to": "24:00"
         }
       ]
     }
   },
   "yesterday": {
-    "date": "2026-12-10",
-    "updatedAt": "2026-12-11T22:10:12.522+02:00",
+    "date": "2026-12-11",
+    "updatedAt": "2026-12-12T12:31:17.200+02:00",
     "timezone": "Europe/Kyiv",
     "source": "https://hoe.com.ua/page/pogodinni-vidkljuchennja",
     "sourceStatus": "live",
@@ -682,116 +615,38 @@
         "timeline": [
           {
             "from": "00:00",
-            "to": "16:00",
+            "to": "12:00",
             "on": true
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "on": false
           },
           {
             "from": "16:00",
             "to": "19:00",
-            "on": false
+            "on": true
           },
           {
             "from": "19:00",
             "to": "22:00",
-            "on": true
-          },
-          {
-            "from": "22:00",
-            "to": "24:00",
-            "on": false
-          }
-        ],
-        "outages": [
-          {
-            "from": "16:00",
-            "to": "19:00"
-          },
-          {
-            "from": "22:00",
-            "to": "24:00"
-          }
-        ],
-        "previousOutages": [
-          {
-            "from": "04:00",
-            "to": "06:00"
-          },
-          {
-            "from": "16:00",
-            "to": "19:00"
-          },
-          {
-            "from": "22:00",
-            "to": "24:00"
-          }
-        ]
-      },
-      "1.2": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "14:00",
-            "on": true
-          },
-          {
-            "from": "14:00",
-            "to": "18:00",
             "on": false
           },
           {
-            "from": "18:00",
-            "to": "21:00",
-            "on": true
-          },
-          {
-            "from": "21:00",
-            "to": "24:00",
-            "on": false
-          }
-        ],
-        "outages": [
-          {
-            "from": "14:00",
-            "to": "18:00"
-          },
-          {
-            "from": "21:00",
-            "to": "24:00"
-          }
-        ],
-        "previousOutages": [
-          {
-            "from": "14:00",
-            "to": "18:00"
-          },
-          {
             "from": "22:00",
-            "to": "24:00"
-          }
-        ]
-      },
-      "2.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "16:00",
-            "on": true
-          },
-          {
-            "from": "16:00",
-            "to": "21:00",
-            "on": false
-          },
-          {
-            "from": "21:00",
             "to": "24:00",
             "on": true
           }
         ],
         "outages": [
           {
-            "from": "16:00",
-            "to": "21:00"
+            "from": "12:00",
+            "to": "16:00"
+          },
+          {
+            "from": "19:00",
+            "to": "22:00"
           }
         ],
         "previousOutages": [
@@ -800,12 +655,104 @@
             "to": "02:00"
           },
           {
-            "from": "08:00",
-            "to": "10:00"
+            "from": "12:00",
+            "to": "16:00"
+          },
+          {
+            "from": "19:00",
+            "to": "22:00"
+          }
+        ]
+      },
+      "1.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "11:00",
+            "on": true
+          },
+          {
+            "from": "11:00",
+            "to": "16:00",
+            "on": false
           },
           {
             "from": "16:00",
-            "to": "20:00"
+            "to": "20:00",
+            "on": true
+          },
+          {
+            "from": "20:00",
+            "to": "22:00",
+            "on": false
+          },
+          {
+            "from": "22:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "11:00",
+            "to": "16:00"
+          },
+          {
+            "from": "20:00",
+            "to": "22:00"
+          }
+        ]
+      },
+      "2.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "12:00",
+            "on": true
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "on": false
+          },
+          {
+            "from": "16:00",
+            "to": "19:00",
+            "on": true
+          },
+          {
+            "from": "19:00",
+            "to": "22:00",
+            "on": false
+          },
+          {
+            "from": "22:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "12:00",
+            "to": "16:00"
+          },
+          {
+            "from": "19:00",
+            "to": "22:00"
+          }
+        ],
+        "previousOutages": [
+          {
+            "from": "02:00",
+            "to": "05:00"
+          },
+          {
+            "from": "12:00",
+            "to": "16:00"
+          },
+          {
+            "from": "19:00",
+            "to": "22:00"
           }
         ]
       },
@@ -813,51 +760,38 @@
         "timeline": [
           {
             "from": "00:00",
-            "to": "16:00",
+            "to": "12:00",
             "on": true
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "on": false
           },
           {
             "from": "16:00",
             "to": "19:00",
-            "on": false
+            "on": true
           },
           {
             "from": "19:00",
             "to": "22:00",
-            "on": true
+            "on": false
           },
           {
             "from": "22:00",
             "to": "24:00",
-            "on": false
+            "on": true
           }
         ],
         "outages": [
           {
-            "from": "16:00",
-            "to": "19:00"
-          },
-          {
-            "from": "22:00",
-            "to": "24:00"
-          }
-        ],
-        "previousOutages": [
-          {
-            "from": "02:00",
-            "to": "04:00"
-          },
-          {
             "from": "12:00",
-            "to": "14:00"
+            "to": "16:00"
           },
           {
-            "from": "16:00",
-            "to": "19:00"
-          },
-          {
-            "from": "22:00",
-            "to": "24:00"
+            "from": "19:00",
+            "to": "22:00"
           }
         ]
       },
@@ -870,6 +804,99 @@
           },
           {
             "from": "12:00",
+            "to": "15:00",
+            "on": false
+          },
+          {
+            "from": "15:00",
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "12:00",
+            "to": "15:00"
+          }
+        ],
+        "previousOutages": [
+          {
+            "from": "05:00",
+            "to": "08:00"
+          },
+          {
+            "from": "12:00",
+            "to": "15:00"
+          }
+        ]
+      },
+      "3.2": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "09:00",
+            "on": true
+          },
+          {
+            "from": "09:00",
+            "to": "12:00",
+            "on": false
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "on": true
+          },
+          {
+            "from": "16:00",
+            "to": "19:00",
+            "on": false
+          },
+          {
+            "from": "19:00",
+            "to": "22:00",
+            "on": true
+          },
+          {
+            "from": "22:00",
+            "to": "24:00",
+            "on": false
+          }
+        ],
+        "outages": [
+          {
+            "from": "09:00",
+            "to": "12:00"
+          },
+          {
+            "from": "16:00",
+            "to": "19:00"
+          },
+          {
+            "from": "22:00",
+            "to": "24:00"
+          }
+        ]
+      },
+      "4.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "08:00",
+            "on": true
+          },
+          {
+            "from": "08:00",
+            "to": "12:00",
+            "on": false
+          },
+          {
+            "from": "12:00",
+            "to": "14:00",
+            "on": true
+          },
+          {
+            "from": "14:00",
             "to": "16:00",
             "on": false
           },
@@ -886,7 +913,11 @@
         ],
         "outages": [
           {
-            "from": "12:00",
+            "from": "08:00",
+            "to": "12:00"
+          },
+          {
+            "from": "14:00",
             "to": "16:00"
           },
           {
@@ -896,110 +927,12 @@
         ],
         "previousOutages": [
           {
-            "from": "06:00",
-            "to": "09:00"
-          },
-          {
-            "from": "12:00",
-            "to": "16:00"
-          }
-        ]
-      },
-      "3.2": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "12:00",
-            "on": true
-          },
-          {
-            "from": "12:00",
-            "to": "16:00",
-            "on": false
-          },
-          {
-            "from": "16:00",
-            "to": "20:00",
-            "on": true
-          },
-          {
-            "from": "20:00",
-            "to": "22:00",
-            "on": false
+            "from": "08:00",
+            "to": "12:00"
           },
           {
             "from": "22:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "12:00",
-            "to": "16:00"
-          },
-          {
-            "from": "20:00",
-            "to": "22:00"
-          }
-        ],
-        "previousOutages": [
-          {
-            "from": "06:00",
-            "to": "09:00"
-          },
-          {
-            "from": "12:00",
-            "to": "16:00"
-          }
-        ]
-      },
-      "4.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "12:00",
-            "on": true
-          },
-          {
-            "from": "12:00",
-            "to": "16:00",
-            "on": false
-          },
-          {
-            "from": "16:00",
-            "to": "20:00",
-            "on": true
-          },
-          {
-            "from": "20:00",
-            "to": "22:00",
-            "on": false
-          },
-          {
-            "from": "22:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "12:00",
-            "to": "16:00"
-          },
-          {
-            "from": "20:00",
-            "to": "22:00"
-          }
-        ],
-        "previousOutages": [
-          {
-            "from": "06:00",
-            "to": "09:00"
-          },
-          {
-            "from": "12:00",
-            "to": "16:00"
+            "to": "24:00"
           }
         ]
       },
@@ -1007,41 +940,16 @@
         "timeline": [
           {
             "from": "00:00",
-            "to": "18:00",
+            "to": "09:00",
             "on": true
           },
           {
-            "from": "18:00",
-            "to": "22:00",
+            "from": "09:00",
+            "to": "12:00",
             "on": false
           },
           {
-            "from": "22:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "18:00",
-            "to": "22:00"
-          }
-        ],
-        "previousOutages": [
-          {
-            "from": "11:00",
-            "to": "15:00"
-          },
-          {
-            "from": "18:00",
-            "to": "22:00"
-          }
-        ]
-      },
-      "5.1": {
-        "timeline": [
-          {
-            "from": "00:00",
+            "from": "12:00",
             "to": "16:00",
             "on": true
           },
@@ -1058,18 +966,61 @@
         ],
         "outages": [
           {
-            "from": "16:00",
-            "to": "20:00"
-          }
-        ],
-        "previousOutages": [
-          {
             "from": "09:00",
             "to": "12:00"
           },
           {
+            "from": "16:00",
+            "to": "20:00"
+          }
+        ]
+      },
+      "5.1": {
+        "timeline": [
+          {
+            "from": "00:00",
+            "to": "08:00",
+            "on": true
+          },
+          {
+            "from": "08:00",
+            "to": "12:00",
+            "on": false
+          },
+          {
+            "from": "12:00",
+            "to": "16:00",
+            "on": true
+          },
+          {
+            "from": "16:00",
+            "to": "19:00",
+            "on": false
+          },
+          {
             "from": "19:00",
-            "to": "22:00"
+            "to": "24:00",
+            "on": true
+          }
+        ],
+        "outages": [
+          {
+            "from": "08:00",
+            "to": "12:00"
+          },
+          {
+            "from": "16:00",
+            "to": "19:00"
+          }
+        ],
+        "previousOutages": [
+          {
+            "from": "08:00",
+            "to": "11:00"
+          },
+          {
+            "from": "16:00",
+            "to": "19:00"
           }
         ]
       },
@@ -1099,12 +1050,12 @@
         ],
         "previousOutages": [
           {
-            "from": "09:00",
-            "to": "12:00"
+            "from": "06:00",
+            "to": "09:00"
           },
           {
-            "from": "19:00",
-            "to": "22:00"
+            "from": "16:00",
+            "to": "20:00"
           }
         ]
       },
@@ -1112,41 +1063,16 @@
         "timeline": [
           {
             "from": "00:00",
-            "to": "19:00",
+            "to": "10:00",
             "on": true
           },
           {
-            "from": "19:00",
-            "to": "22:00",
+            "from": "10:00",
+            "to": "12:00",
             "on": false
           },
           {
-            "from": "22:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "19:00",
-            "to": "22:00"
-          }
-        ],
-        "previousOutages": [
-          {
-            "from": "09:00",
-            "to": "12:00"
-          },
-          {
-            "from": "19:00",
-            "to": "22:00"
-          }
-        ]
-      },
-      "6.2": {
-        "timeline": [
-          {
-            "from": "00:00",
+            "from": "12:00",
             "to": "15:00",
             "on": true
           },
@@ -1168,6 +1094,10 @@
         ],
         "outages": [
           {
+            "from": "10:00",
+            "to": "12:00"
+          },
+          {
             "from": "15:00",
             "to": "19:00"
           },
@@ -1178,450 +1108,12 @@
         ],
         "previousOutages": [
           {
-            "from": "10:00",
-            "to": "12:00"
-          },
-          {
             "from": "15:00",
             "to": "19:00"
-          }
-        ]
-      }
-    }
-  },
-  "tomorrow": {
-    "date": "2026-12-12",
-    "queues": {
-      "1.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "06:00",
-            "on": true
-          },
-          {
-            "from": "06:00",
-            "to": "10:00",
-            "on": false
-          },
-          {
-            "from": "10:00",
-            "to": "17:00",
-            "on": true
-          },
-          {
-            "from": "17:00",
-            "to": "20:00",
-            "on": false
-          },
-          {
-            "from": "20:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "06:00",
-            "to": "10:00"
-          },
-          {
-            "from": "17:00",
-            "to": "20:00"
-          }
-        ]
-      },
-      "1.2": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "06:00",
-            "on": true
-          },
-          {
-            "from": "06:00",
-            "to": "10:00",
-            "on": false
-          },
-          {
-            "from": "10:00",
-            "to": "17:00",
-            "on": true
-          },
-          {
-            "from": "17:00",
-            "to": "20:00",
-            "on": false
-          },
-          {
-            "from": "20:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "06:00",
-            "to": "10:00"
-          },
-          {
-            "from": "17:00",
-            "to": "20:00"
-          }
-        ]
-      },
-      "2.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "08:00",
-            "on": true
-          },
-          {
-            "from": "08:00",
-            "to": "10:00",
-            "on": false
-          },
-          {
-            "from": "10:00",
-            "to": "17:00",
-            "on": true
-          },
-          {
-            "from": "17:00",
-            "to": "21:00",
-            "on": false
-          },
-          {
-            "from": "21:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "08:00",
-            "to": "10:00"
-          },
-          {
-            "from": "17:00",
-            "to": "21:00"
-          }
-        ]
-      },
-      "2.2": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "08:00",
-            "on": true
-          },
-          {
-            "from": "08:00",
-            "to": "10:00",
-            "on": false
-          },
-          {
-            "from": "10:00",
-            "to": "13:00",
-            "on": true
-          },
-          {
-            "from": "13:00",
-            "to": "17:00",
-            "on": false
-          },
-          {
-            "from": "17:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "08:00",
-            "to": "10:00"
-          },
-          {
-            "from": "13:00",
-            "to": "17:00"
-          }
-        ]
-      },
-      "3.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "10:00",
-            "on": true
-          },
-          {
-            "from": "10:00",
-            "to": "13:00",
-            "on": false
-          },
-          {
-            "from": "13:00",
-            "to": "19:00",
-            "on": true
-          },
-          {
-            "from": "19:00",
-            "to": "22:00",
-            "on": false
-          },
-          {
-            "from": "22:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "10:00",
-            "to": "13:00"
-          },
-          {
-            "from": "19:00",
-            "to": "22:00"
-          }
-        ]
-      },
-      "3.2": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "10:00",
-            "on": true
-          },
-          {
-            "from": "10:00",
-            "to": "13:00",
-            "on": false
-          },
-          {
-            "from": "13:00",
-            "to": "16:00",
-            "on": true
-          },
-          {
-            "from": "16:00",
-            "to": "19:00",
-            "on": false
-          },
-          {
-            "from": "19:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "10:00",
-            "to": "13:00"
-          },
-          {
-            "from": "16:00",
-            "to": "19:00"
-          }
-        ]
-      },
-      "4.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "10:00",
-            "on": true
-          },
-          {
-            "from": "10:00",
-            "to": "13:00",
-            "on": false
-          },
-          {
-            "from": "13:00",
-            "to": "17:00",
-            "on": true
-          },
-          {
-            "from": "17:00",
-            "to": "20:00",
-            "on": false
-          },
-          {
-            "from": "20:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "10:00",
-            "to": "13:00"
-          },
-          {
-            "from": "17:00",
-            "to": "20:00"
-          }
-        ]
-      },
-      "4.2": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "10:00",
-            "on": true
-          },
-          {
-            "from": "10:00",
-            "to": "13:00",
-            "on": false
-          },
-          {
-            "from": "13:00",
-            "to": "20:00",
-            "on": true
-          },
-          {
-            "from": "20:00",
-            "to": "22:00",
-            "on": false
-          },
-          {
-            "from": "22:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "10:00",
-            "to": "13:00"
-          },
-          {
-            "from": "20:00",
-            "to": "22:00"
-          }
-        ]
-      },
-      "5.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "13:00",
-            "on": true
-          },
-          {
-            "from": "13:00",
-            "to": "17:00",
-            "on": false
-          },
-          {
-            "from": "17:00",
-            "to": "22:00",
-            "on": true
-          },
-          {
-            "from": "22:00",
-            "to": "24:00",
-            "on": false
-          }
-        ],
-        "outages": [
-          {
-            "from": "13:00",
-            "to": "17:00"
           },
           {
             "from": "22:00",
             "to": "24:00"
-          }
-        ]
-      },
-      "5.2": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "13:00",
-            "on": true
-          },
-          {
-            "from": "13:00",
-            "to": "17:00",
-            "on": false
-          },
-          {
-            "from": "17:00",
-            "to": "22:00",
-            "on": true
-          },
-          {
-            "from": "22:00",
-            "to": "24:00",
-            "on": false
-          }
-        ],
-        "outages": [
-          {
-            "from": "13:00",
-            "to": "17:00"
-          },
-          {
-            "from": "22:00",
-            "to": "24:00"
-          }
-        ]
-      },
-      "6.1": {
-        "timeline": [
-          {
-            "from": "00:00",
-            "to": "06:00",
-            "on": true
-          },
-          {
-            "from": "06:00",
-            "to": "08:00",
-            "on": false
-          },
-          {
-            "from": "08:00",
-            "to": "13:00",
-            "on": true
-          },
-          {
-            "from": "13:00",
-            "to": "17:00",
-            "on": false
-          },
-          {
-            "from": "17:00",
-            "to": "20:00",
-            "on": true
-          },
-          {
-            "from": "20:00",
-            "to": "22:00",
-            "on": false
-          },
-          {
-            "from": "22:00",
-            "to": "24:00",
-            "on": true
-          }
-        ],
-        "outages": [
-          {
-            "from": "06:00",
-            "to": "08:00"
-          },
-          {
-            "from": "13:00",
-            "to": "17:00"
-          },
-          {
-            "from": "20:00",
-            "to": "22:00"
           }
         ]
       },
@@ -1634,32 +1126,48 @@
           },
           {
             "from": "12:00",
-            "to": "16:00",
+            "to": "14:00",
             "on": false
           },
           {
-            "from": "16:00",
-            "to": "21:00",
+            "from": "14:00",
+            "to": "16:00",
             "on": true
           },
           {
-            "from": "21:00",
-            "to": "24:00",
+            "from": "16:00",
+            "to": "20:00",
             "on": false
+          },
+          {
+            "from": "20:00",
+            "to": "24:00",
+            "on": true
           }
         ],
         "outages": [
           {
             "from": "12:00",
-            "to": "16:00"
+            "to": "14:00"
           },
           {
-            "from": "21:00",
-            "to": "24:00"
+            "from": "16:00",
+            "to": "20:00"
+          }
+        ],
+        "previousOutages": [
+          {
+            "from": "06:00",
+            "to": "09:00"
+          },
+          {
+            "from": "16:00",
+            "to": "20:00"
           }
         ]
       }
     }
   },
-  "checkedAt": "2026-12-11T22:10:12.522+02:00"
+  "tomorrow": null,
+  "checkedAt": "2026-12-12T12:31:17.200+02:00"
 }
